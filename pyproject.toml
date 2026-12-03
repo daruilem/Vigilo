@@ -27,7 +27,7 @@ dependencies = [
     "dnspython>=2.6",
     "reportlab>=4.2",
     "arabic-reshaper>=3.0",
-    "python-bidi>=0.6",
+    "python-bidi>=0.6.12",
 ]
 
 [project.optional-dependencies]
