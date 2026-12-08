@@ -6,12 +6,14 @@ export const fr: Messages = {
     description:
       "Vérifiez le certificat, les en-têtes de sécurité et les fichiers exposés de votre site, avec les corrections à appliquer. Gratuit, passif, rien n'est conservé.",
     methodTitle: "Méthode · Vigilo",
+    privacyTitle: "Confidentialité · Vigilo",
   },
   nav: {
     label: "Principal",
     newCheck: "Nouvelle analyse",
     method: "Méthode",
     source: "Code source",
+    privacy: "Confidentialité",
     language: "Langue",
   },
   footer: {
@@ -350,7 +352,7 @@ export const fr: Messages = {
           "En-têtes de sécurité de la page d'accueil : Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.",
           "Versions logicielles affichées dans les en-têtes Server et X-Powered-By.",
           "Fichiers sensibles : /.git/HEAD, /.git/config, /.env, /backup.zip, /backup.sql, /database.sql, /dump.sql, /wp-config.php.bak.",
-          "Sécurité des e-mails, via le DNS public : SPF, DMARC, et clés DKIM sous 15 noms courants. Le fournisseur de messagerie est reconnu grâce aux enregistrements MX pour proposer un enregistrement SPF prêt à l'emploi.",
+          "Sécurité des e-mails, via le DNS public : SPF, DMARC, et clés DKIM sous 15 noms courants. Le fournisseur de messagerie est reconnu grâce aux enregistrements MX pour proposer un enregistrement SPF prêt à l'emploi. Les adresses partagées comme nom.vercel.app ou nom.github.io ne sont pas notées : seule la plateforme peut y publier ces enregistrements.",
           "Plateforme du site : WordPress, Joomla, Drupal, PrestaShop, Shopify, Wix, Squarespace ou Webflow, affichage de la version, et mise à jour de WordPress. Les extensions WordPress utilisées par la page sont comparées avec leur dernière version sur wordpress.org.",
           "Bases de la vie privée et mentions obligatoires dans le HTML de la page d'accueil : polices chargées depuis Google, traceurs sans outil de consentement, lien vers la politique de confidentialité, Impressum pour les sites allemands et autrichiens, mentions légales pour les sites français.",
         ],
@@ -414,6 +416,64 @@ export const fr: Messages = {
           "Chaque site part de 100 points. Chaque problème retire des points : critique 40, élevé 20, moyen 10, faible 3. Un avertissement en retire la moitié.",
           "Les points de vie privée et juridiques figurent dans le rapport mais ne changent pas la note.",
           "L'analyse active est notée de la même façon, avec sa propre note : la note du bilan reste comparable d'un site à l'autre.",
+        ],
+      },
+    ],
+  },
+  privacy: {
+    rail: "Confidentialité",
+    title: "Politique de confidentialité",
+    intro: "Vigilo est conçu pour en savoir le moins possible sur vous : pas de compte, pas de cookies, pas de mesure d'audience, pas de publicité. Cette page explique le peu qui est traité, et pourquoi.",
+    responsible: {
+      label: "Responsable",
+      title: "Qui gère ce service",
+      text: "Vigilo est un projet open source personnel et non commercial. Ce service est géré par l'auteur du projet. Pour le joindre, passez par la page du projet :",
+      contact: "Vigilo sur GitHub",
+    },
+    sections: [
+      {
+        label: "Visite",
+        title: "Quand vous ouvrez ce site",
+        items: [
+          "Pas de cookies, pas de mesure d'audience, pas de publicité, aucun pistage.",
+          "Les polices et tous les fichiers viennent de ce site lui-même. Aucune requête ne part vers Google ou un autre service extérieur.",
+          "La démo publique du site est hébergée par Vercel. Comme tout hébergeur, il reçoit votre adresse IP et les pages demandées, pour les livrer et protéger le service, selon sa propre politique de confidentialité.",
+        ],
+      },
+      {
+        label: "Bilan",
+        title: "Quand vous vérifiez un site",
+        items: [
+          "L'adresse saisie est envoyée au serveur Vigilo, qui vérifie le site et renvoie le rapport. Les rapports ne sont pas conservés : ils n'existent que dans votre navigateur jusqu'à la fermeture de la page.",
+          "Pour éviter les abus, le serveur compte les vérifications par adresse IP et par site vérifié. Ces compteurs restent en mémoire 10 minutes, puis sont oubliés.",
+          "Les PDF sont créés quand vous cliquez sur Télécharger et ne sont pas conservés.",
+          "Si vous choisissez Se souvenir sur cet appareil, votre navigateur garde un court résumé du rapport. Il ne quitte jamais votre appareil, et Oublier ce site le supprime.",
+          "Le serveur Vigilo de la démo publique est hébergé par Render à Francfort, en Allemagne. Render reçoit des données techniques de connexion, selon sa propre politique de confidentialité.",
+        ],
+      },
+      {
+        label: "Analyse active",
+        title: "Seulement là où le service la propose",
+        items: [
+          "Pour chaque analyse active, la date, le domaine, la preuve de propriété utilisée et l'adresse IP de la personne qui l'a demandée sont enregistrés, pour savoir qui a demandé l'analyse. Cet enregistrement n'est gardé que le temps nécessaire pour répondre aux signalements d'abus.",
+          "Pendant que vous attendez la publication d'un code de vérification, votre navigateur le garde, pour que vous puissiez revenir plus tard. Il est supprimé une fois vérifié ou expiré.",
+        ],
+      },
+      {
+        label: "Base légale",
+        title: "Pourquoi c'est autorisé",
+        items: [
+          "Traiter l'adresse saisie est nécessaire pour faire la vérification que vous avez demandée (RGPD art. 6(1)(b)).",
+          "Compter les vérifications par adresse IP et enregistrer les analyses actives protègent le service, et les sites qu'il vérifie, contre les abus : un intérêt légitime (RGPD art. 6(1)(f)).",
+          "Un résumé n'est gardé sur votre appareil que si vous le demandez (RGPD art. 6(1)(a), § 25 TDDDG).",
+        ],
+      },
+      {
+        label: "Vos droits",
+        title: "Ce que vous pouvez demander",
+        items: [
+          "Vous pouvez demander l'accès, la rectification ou l'effacement des données qui vous concernent, la limitation de leur usage ou vous y opposer (RGPD art. 15 à 21). Comme presque rien n'est conservé, il n'y a en général rien à transmettre.",
+          "Vous pouvez aussi saisir une autorité de protection des données, par exemple celle de votre pays.",
         ],
       },
     ],

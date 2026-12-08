@@ -40,6 +40,38 @@ PROVIDERS: tuple[tuple[str, str, str], ...] = (
 )
 UNKNOWN_INCLUDE = "include:YOUR-MAIL-PROVIDER"
 
+# Shared addresses handed out by hosting platforms (site.vercel.app, name.github.io...).
+# Only the platform can publish DNS records under them, so email advice would be
+# impossible to follow: these checks are skipped and not graded.
+SHARED_DOMAINS: dict[str, str] = {
+    "vercel.app": "Vercel",
+    "netlify.app": "Netlify",
+    "onrender.com": "Render",
+    "github.io": "GitHub Pages",
+    "gitlab.io": "GitLab Pages",
+    "pages.dev": "Cloudflare Pages",
+    "workers.dev": "Cloudflare Workers",
+    "herokuapp.com": "Heroku",
+    "fly.dev": "Fly.io",
+    "railway.app": "Railway",
+    "deno.dev": "Deno Deploy",
+    "web.app": "Firebase",
+    "firebaseapp.com": "Firebase",
+    "azurewebsites.net": "Microsoft Azure",
+    "azurestaticapps.net": "Microsoft Azure",
+    "replit.app": "Replit",
+    "glitch.me": "Glitch",
+    "surge.sh": "Surge",
+    "wixsite.com": "Wix",
+    "myshopify.com": "Shopify",
+    "webflow.io": "Webflow",
+    "framer.website": "Framer",
+    "blogspot.com": "Blogger",
+    "wordpress.com": "WordPress.com",
+    "squarespace.com": "Squarespace",
+    "neocities.org": "Neocities",
+}
+
 
 @dataclass
 class EmailRecords:
@@ -59,6 +91,9 @@ class EmailCheck(Check):
 
     async def run(self, ctx: ScanContext) -> list[Finding]:
         domain = mail_domain(ctx.target.hostname)
+        shared = shared_domain(domain)
+        if shared:
+            return [shared_finding(*shared)]
         records = await fetch_records(domain)
         return evaluate(records)
 
@@ -224,6 +259,27 @@ def _dns_fixes(name: str, value: str) -> dict[Platform, Fix]:
             code=record,
         ),
     }
+
+
+def shared_domain(domain: str) -> tuple[str, str] | None:
+    """(suffix, platform) when the domain is a shared address under a hosting platform."""
+    host = domain.lower().rstrip(".")
+    for suffix, platform in SHARED_DOMAINS.items():
+        if host.endswith("." + suffix):
+            return suffix, platform
+    return None
+
+
+def shared_finding(suffix: str, platform: str) -> Finding:
+    return Finding(
+        id="email.shared", check=CHECK, title="Email records", status=Status.INFO,
+        description=(
+            f"This address is part of {suffix}, run by {platform}. Only the platform can "
+            "publish email records (SPF, DMARC, DKIM) there, so they are not checked or graded. "
+            "They apply once the site uses its own domain name."
+        ),
+        observed=[Observation(label="Shared domain", value=f"{suffix} ({platform})")],
+    )  # fmt: skip
 
 
 def evaluate(records: EmailRecords) -> list[Finding]:

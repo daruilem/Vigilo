@@ -28,12 +28,14 @@ export const en = {
     description:
       "Check your website's certificate, security headers and exposed files, and get the fixes to apply. Free, passive, nothing stored.",
     methodTitle: "Method · Vigilo",
+    privacyTitle: "Privacy · Vigilo",
   },
   nav: {
     label: "Main",
     newCheck: "New check",
     method: "Method",
     source: "Source code",
+    privacy: "Privacy",
     language: "Language",
   },
   footer: {
@@ -371,7 +373,7 @@ export const en = {
           "Security headers on the home page: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.",
           "Software versions shown in the Server and X-Powered-By headers.",
           "Sensitive files: /.git/HEAD, /.git/config, /.env, /backup.zip, /backup.sql, /database.sql, /dump.sql, /wp-config.php.bak.",
-          "Email security, from public DNS: SPF, DMARC, and DKIM keys under 15 common names. The mail provider is recognised from the MX records to suggest a ready-made SPF record.",
+          "Email security, from public DNS: SPF, DMARC, and DKIM keys under 15 common names. The mail provider is recognised from the MX records to suggest a ready-made SPF record. Shared addresses such as name.vercel.app or name.github.io are not graded: only the platform can publish these records.",
           "Website platform: WordPress, Joomla, Drupal, PrestaShop, Shopify, Wix, Squarespace or Webflow, whether the version is visible, and whether WordPress is up to date. WordPress plugins linked by the page are compared with their latest version on wordpress.org.",
           "Privacy and legal basics in the home page HTML: fonts loaded from Google, trackers without a consent tool, a privacy policy link, an Impressum for German and Austrian sites, mentions légales for French sites.",
         ],
@@ -435,6 +437,64 @@ export const en = {
           "Every site starts at 100 points. Each problem removes points: critical 40, high 20, medium 10, low 3. A warning removes half.",
           "Privacy and legal points are listed in the report but do not change the grade.",
           "The active scan is graded the same way, with a grade of its own: the check-up grade stays comparable between sites.",
+        ],
+      },
+    ],
+  },
+  privacy: {
+    rail: "Privacy",
+    title: "Privacy policy",
+    intro: "Vigilo is built to know as little as possible about you: no account, no cookies, no analytics, no advertising. This page explains the little that is processed, and why.",
+    responsible: {
+      label: "Responsible",
+      title: "Who runs this service",
+      text: "Vigilo is a personal, non-commercial open-source project. This service is run by the author of the project. To reach them, use the project page:",
+      contact: "Vigilo on GitHub",
+    },
+    sections: [
+      {
+        label: "Visiting",
+        title: "When you open this website",
+        items: [
+          "No cookies, no analytics, no advertising and no tracking of any kind.",
+          "Fonts and all files come from this website itself. No request goes to Google or any other outside service.",
+          "The public demo of the website is hosted by Vercel. Like any web host, it receives your IP address and the pages you ask for, to deliver them and protect the service, under its own privacy policy.",
+        ],
+      },
+      {
+        label: "Check-up",
+        title: "When you check a website",
+        items: [
+          "The address you type is sent to the Vigilo server, which checks the site and sends the report back. Reports are not stored: they exist only in your browser until you close the page.",
+          "To prevent abuse, the server counts checks per IP address and per checked website. These counts are kept in memory for 10 minutes, then forgotten.",
+          "PDF files are created when you click Download and are not kept.",
+          "If you choose Remember on this device, your browser keeps a short summary of the report. It never leaves your device, and Forget this website removes it.",
+          "The Vigilo server of the public demo is hosted by Render in Frankfurt, Germany. Render receives technical connection data, under its own privacy policy.",
+        ],
+      },
+      {
+        label: "Active scan",
+        title: "Only where the service offers it",
+        items: [
+          "For each active scan, the date, the domain, the proof of ownership used and the IP address of the person who asked for it are recorded, to show who requested the scan. This record is kept only as long as needed to answer abuse reports.",
+          "While you wait for a verification code to be published, your browser keeps it, so you can come back later. It is removed once verified or expired.",
+        ],
+      },
+      {
+        label: "Legal basis",
+        title: "Why this is allowed",
+        items: [
+          "Processing the address you type is needed to give you the check you asked for (GDPR art. 6(1)(b)).",
+          "Counting checks per IP address and recording active scans protect the service, and the websites it checks, against abuse: a legitimate interest (GDPR art. 6(1)(f)).",
+          "A summary is kept on your device only when you ask for it (GDPR art. 6(1)(a), § 25 TDDDG).",
+        ],
+      },
+      {
+        label: "Your rights",
+        title: "What you can ask",
+        items: [
+          "You can ask to access, correct or erase data about you, to limit its use or to object to it (GDPR art. 15 to 21). As almost nothing is stored, there is usually nothing to hand over.",
+          "You can also complain to a data protection authority, for example the one where you live.",
         ],
       },
     ],

@@ -145,3 +145,38 @@ def test_nested_lookups_over_the_limit_fail():
     ]
     assert spf.status is Status.FAIL
     assert "14" in spf.description
+
+
+@pytest.mark.parametrize(
+    ("domain", "expected"),
+    [
+        ("vigilo-umber.vercel.app", ("vercel.app", "Vercel")),
+        ("Name.GitHub.io.", ("github.io", "GitHub Pages")),
+        ("a.b.netlify.app", ("netlify.app", "Netlify")),
+        ("vercel.app", None),  # the platform's own domain, not a shared address
+        ("myvercel.app", None),  # only real subdomains
+        ("shop.example", None),
+    ],
+)
+def test_shared_domain(domain, expected):
+    from vigilo.checks.email import shared_domain
+
+    assert shared_domain(domain) == expected
+
+
+def test_shared_address_skips_dns_and_is_not_graded(monkeypatch):
+    from vigilo import scoring
+    from vigilo.checks import email
+    from vigilo.checks.base import ScanContext
+    from vigilo.target import Target
+
+    async def no_dns(domain):
+        raise AssertionError("no DNS lookup expected for a shared address")
+
+    monkeypatch.setattr(email, "fetch_records", no_dns)
+    ctx = ScanContext(target=Target("www.site.vercel.app"), http=None)
+    findings = asyncio.run(email.EmailCheck().run(ctx))
+
+    assert [(f.id, f.status) for f in findings] == [("email.shared", Status.INFO)]
+    assert findings[0].observed[0].value == "vercel.app (Vercel)"
+    assert scoring.score(findings) == 100

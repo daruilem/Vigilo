@@ -6,12 +6,14 @@ export const de: Messages = {
     description:
       "Prüfen Sie Zertifikat, Sicherheitsheader und offen liegende Dateien Ihrer Website und erhalten Sie die passenden Korrekturen. Kostenlos, passiv, nichts wird gespeichert.",
     methodTitle: "Methode · Vigilo",
+    privacyTitle: "Datenschutz · Vigilo",
   },
   nav: {
     label: "Hauptnavigation",
     newCheck: "Neue Prüfung",
     method: "Methode",
     source: "Quellcode",
+    privacy: "Datenschutz",
     language: "Sprache",
   },
   footer: {
@@ -350,7 +352,7 @@ export const de: Messages = {
           "Sicherheitsheader der Startseite: Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.",
           "Softwareversionen in den Headern Server und X-Powered-By.",
           "Sensible Dateien: /.git/HEAD, /.git/config, /.env, /backup.zip, /backup.sql, /database.sql, /dump.sql, /wp-config.php.bak.",
-          "E-Mail-Sicherheit über das öffentliche DNS: SPF, DMARC und DKIM-Schlüssel unter 15 üblichen Namen. Der E-Mail-Anbieter wird anhand der MX-Einträge erkannt, um einen fertigen SPF-Eintrag vorzuschlagen.",
+          "E-Mail-Sicherheit über das öffentliche DNS: SPF, DMARC und DKIM-Schlüssel unter 15 üblichen Namen. Der E-Mail-Anbieter wird anhand der MX-Einträge erkannt, um einen fertigen SPF-Eintrag vorzuschlagen. Geteilte Adressen wie name.vercel.app oder name.github.io werden nicht bewertet: Nur die Plattform kann dort diese Einträge veröffentlichen.",
           "Website-Plattform: WordPress, Joomla, Drupal, PrestaShop, Shopify, Wix, Squarespace oder Webflow, ob die Version sichtbar ist und ob WordPress aktuell ist. Von der Seite eingebundene WordPress-Plugins werden mit ihrer aktuellen Version auf wordpress.org verglichen.",
           "Datenschutz und Pflichtangaben im HTML der Startseite: Schriften von Google, Tracker ohne Einwilligungstool, Link zur Datenschutzerklärung, Impressum für deutsche und österreichische Websites, mentions légales für französische Websites.",
         ],
@@ -414,6 +416,64 @@ export const de: Messages = {
           "Jede Website startet mit 100 Punkten. Jedes Problem zieht Punkte ab: kritisch 40, hoch 20, mittel 10, niedrig 3. Eine Warnung zieht die Hälfte ab.",
           "Datenschutz- und Rechtspunkte stehen im Bericht, ändern die Note aber nicht.",
           "Der aktive Scan wird genauso bewertet, mit einer eigenen Note: Die Note des Sicherheitschecks bleibt zwischen Websites vergleichbar.",
+        ],
+      },
+    ],
+  },
+  privacy: {
+    rail: "Datenschutz",
+    title: "Datenschutzerklärung",
+    intro: "Vigilo soll so wenig wie möglich über Sie wissen: kein Konto, keine Cookies, keine Reichweitenmessung, keine Werbung. Diese Seite erklärt, was trotzdem verarbeitet wird und warum.",
+    responsible: {
+      label: "Verantwortlich",
+      title: "Wer diesen Dienst betreibt",
+      text: "Vigilo ist ein privates, nicht kommerzielles Open-Source-Projekt. Dieser Dienst wird vom Autor des Projekts betrieben. Kontakt über die Projektseite:",
+      contact: "Vigilo auf GitHub",
+    },
+    sections: [
+      {
+        label: "Besuch",
+        title: "Wenn Sie diese Website öffnen",
+        items: [
+          "Keine Cookies, keine Reichweitenmessung, keine Werbung, kein Tracking.",
+          "Schriften und alle Dateien kommen von dieser Website selbst. Keine Anfrage geht an Google oder andere externe Dienste.",
+          "Die öffentliche Demo der Website wird von Vercel gehostet. Wie jeder Hoster erhält Vercel Ihre IP-Adresse und die aufgerufenen Seiten, um sie auszuliefern und den Dienst zu schützen, gemäß seiner eigenen Datenschutzerklärung.",
+        ],
+      },
+      {
+        label: "Check-up",
+        title: "Wenn Sie eine Website prüfen",
+        items: [
+          "Die eingegebene Adresse wird an den Vigilo-Server gesendet, der die Website prüft und den Bericht zurückschickt. Berichte werden nicht gespeichert: Sie existieren nur in Ihrem Browser, bis Sie die Seite schließen.",
+          "Zum Schutz vor Missbrauch zählt der Server die Prüfungen pro IP-Adresse und pro geprüfter Website. Diese Zähler bleiben 10 Minuten im Arbeitsspeicher und werden dann verworfen.",
+          "PDF-Dateien entstehen beim Klick auf Herunterladen und werden nicht aufbewahrt.",
+          "Wenn Sie Auf diesem Gerät merken wählen, speichert Ihr Browser eine kurze Zusammenfassung des Berichts. Sie verlässt Ihr Gerät nie, und Diese Website vergessen löscht sie.",
+          "Der Vigilo-Server der öffentlichen Demo wird von Render in Frankfurt am Main gehostet. Render erhält technische Verbindungsdaten, gemäß seiner eigenen Datenschutzerklärung.",
+        ],
+      },
+      {
+        label: "Aktiver Scan",
+        title: "Nur wo der Dienst ihn anbietet",
+        items: [
+          "Für jeden aktiven Scan werden Datum, Domain, verwendeter Inhabernachweis und die IP-Adresse der anfragenden Person gespeichert, um festzuhalten, wer den Scan angefordert hat. Dieser Eintrag wird nur so lange aufbewahrt, wie es zur Bearbeitung von Missbrauchsmeldungen nötig ist.",
+          "Solange Sie auf die Veröffentlichung eines Bestätigungscodes warten, speichert Ihr Browser ihn, damit Sie später zurückkommen können. Er wird nach der Bestätigung oder dem Ablauf gelöscht.",
+        ],
+      },
+      {
+        label: "Rechtsgrundlage",
+        title: "Warum das erlaubt ist",
+        items: [
+          "Die Verarbeitung der eingegebenen Adresse ist nötig, um die gewünschte Prüfung durchzuführen (Art. 6 Abs. 1 lit. b DSGVO).",
+          "Das Zählen der Prüfungen pro IP-Adresse und das Protokollieren aktiver Scans schützen den Dienst und die geprüften Websites vor Missbrauch: ein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Eine Zusammenfassung wird nur auf Ihren Wunsch auf Ihrem Gerät gespeichert (Art. 6 Abs. 1 lit. a DSGVO, § 25 TDDDG).",
+        ],
+      },
+      {
+        label: "Ihre Rechte",
+        title: "Was Sie verlangen können",
+        items: [
+          "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten, die Einschränkung ihrer Verarbeitung verlangen oder ihr widersprechen (Art. 15 bis 21 DSGVO). Da fast nichts gespeichert wird, gibt es meist nichts herauszugeben.",
+          "Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel an Ihrem Wohnort.",
         ],
       },
     ],

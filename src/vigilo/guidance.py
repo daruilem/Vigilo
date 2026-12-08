@@ -98,6 +98,9 @@ HEADLINES: dict[str, dict[Status, str]] = {
         Status.PASS: "Your emails can be signed (DKIM)",
         Status.INFO: "No email signature key (DKIM) found under common names",
     },
+    "email.shared": {
+        Status.INFO: "Email settings are managed by the hosting platform",
+    },
     "privacy.google-fonts": {
         Status.WARN: "Your site sends visitors' IP addresses to Google (Google Fonts)",
         Status.PASS: "Fonts are not loaded from Google",

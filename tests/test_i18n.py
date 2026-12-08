@@ -104,6 +104,7 @@ def all_scenarios() -> list[Finding]:
     findings += email.evaluate(
         email.EmailRecords(domain="x.example", mx=[], spf=[], dmarc=[], dkim_selectors=["k1"])
     )
+    findings.append(email.shared_finding("vercel.app", "Vercel"))
 
     # CMS
     wp = cms.detect('<meta name="generator" content="WordPress 6.0.1">')
