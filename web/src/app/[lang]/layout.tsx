@@ -105,6 +105,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
                 <span>{t.footer.note}</span>
                 <span className="flex gap-5">
                   <Link href={`/${lang}/method`}>{t.nav.method}</Link>
+                  <Link href={`/${lang}/privacy`}>{t.nav.privacy}</Link>
                   <a href={SOURCE_URL}>{t.nav.source}</a>
                 </span>
               </div>

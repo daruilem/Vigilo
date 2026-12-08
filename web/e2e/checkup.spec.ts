@@ -37,6 +37,16 @@ test("method page is accessible", async ({ page }) => {
   await expectAccessible(page);
 });
 
+for (const lang of ["en", "fr", "de", "ar"]) {
+  test(`privacy page is accessible and linked from the footer (${lang})`, async ({ page }) => {
+    await page.goto(`/${lang}`);
+    await page.locator(`footer a[href="/${lang}/privacy"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${lang}/privacy$`));
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expectAccessible(page);
+  });
+}
+
 test("the form refuses a check without authorisation", async ({ page }) => {
   await page.goto("/en");
   await page.getByLabel(t.form.urlLabel).fill("shop.example");
