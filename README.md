@@ -17,6 +17,10 @@ and the agencies who build their sites.
 
 > Vigilo is Latin for *"I keep watch"*.
 
+**Try it online: [vigilo-umber.vercel.app](https://vigilo-umber.vercel.app)** (passive
+check-up, in four languages). The demo server sleeps when nobody uses it, so the first
+check can take up to a minute to start.
+
 ## Why
 
 Tools like SSL Labs or Mozilla Observatory are excellent, but they speak to engineers.
@@ -35,7 +39,7 @@ what to do. Vigilo keeps the technical rigour and adds:
 | TLS | HTTPS offered at all, certificate trusted and covering the domain, days before expiry, TLS 1.0/1.1 refused, TLS 1.2/1.3 offered (rules from **BSI TR-03116-4**), HTTP to HTTPS redirect |
 | HTTP headers | HSTS, Content-Security-Policy, clickjacking protection, `nosniff`, Referrer-Policy, Permissions-Policy, software version disclosure |
 | Sensitive files | `/.git/HEAD`, `/.git/config`, `/.env`, common backups and database dumps. **Status code and size only: content is never read.** |
-| Email security | SPF (presence, `+all`, `?all`, duplicates, 10-lookup limit counted across nested includes), DMARC policy, DKIM under 15 common selectors. The mail provider is recognised from MX records to suggest a ready-made SPF record. |
+| Email security | SPF (presence, `+all`, `?all`, duplicates, 10-lookup limit counted across nested includes), DMARC policy, DKIM under 15 common selectors. The mail provider is recognised from MX records to suggest a ready-made SPF record. Shared addresses such as `*.vercel.app` or `*.github.io` are not graded: only the platform can publish records there. |
 | Platform | WordPress, Joomla, Drupal, PrestaShop, Shopify, Wix, Squarespace, Webflow; visible version; WordPress core and plugins compared with their latest release on wordpress.org |
 | Privacy and legal *(not graded)* | Google Fonts loaded from Google (LG München I, 3 O 17493/20), trackers without a consent tool, privacy policy link, Impressum for German and Austrian sites (§ 5 DDG), mentions légales for French sites (art. 6 LCEN) |
 
@@ -60,6 +64,8 @@ strictly for results, and every technical value set in monospace.
   TDDDG § 25), never sent to the server, removable with one button.
 - **Method**: the exact list of checks, how the active scan is kept safe, the limits of
   the tool and what is kept.
+- **Privacy**: what the service processes, on which legal basis, and who hosts it. No
+  cookies, no analytics, no outside requests.
 - **Four languages**: English (default), French, German and Arabic, with a full
   right-to-left layout for Arabic. Addresses carry the language (`/en`, `/fr`, `/de`,
   `/ar`) so a shared link opens in the right language.
@@ -198,7 +204,23 @@ what to do.
 | `VIGILO_SCAN_NETWORK` | `bridge` | Docker network of the scanning containers |
 | `VIGILO_LAB_TARGETS` | *(none)* | **Local lab only.** Lab hosts and where to reach them, e.g. `juice.lab=http://127.0.0.1:8080` |
 | `NEXT_PUBLIC_VIGILO_API_URL` | `http://localhost:8000` | API address used by the web interface (build time) |
+| `NEXT_PUBLIC_VIGILO_SOURCE_URL` | `https://github.com/` | Link to the source code in the menu and on the Privacy page (build time) |
 | `NEXT_PUBLIC_VIGILO_ACTIVE_SCAN` | `0` | Set to `1` to offer the active scan under each report (build time). Turn it on together with `VIGILO_ACTIVE_SCAN` on the API |
+
+### Deploying like the public demo
+
+The demo runs on two free plans, with the passive check-up only:
+
+- **API on [Render](https://render.com)** (Frankfurt): a web service built from the
+  root `Dockerfile`, health check `/health`, with `PORT=8000`, a `VIGILO_SIGNING_KEY`,
+  `VIGILO_CORS_ORIGINS` set to the website's address, and `VIGILO_TRUSTED_PROXIES` set
+  to Render's internal network (`10.0.0.0/8`) plus
+  [Cloudflare's address ranges](https://www.cloudflare.com/ips/), which sit in front of
+  Render. Without it, every visitor would share one rate limit.
+- **Website on [Vercel](https://vercel.com)**: root directory `web`, with
+  `NEXT_PUBLIC_VIGILO_API_URL` and `NEXT_PUBLIC_VIGILO_SOURCE_URL`.
+
+Both redeploy on every push to `main`.
 
 ## Security of Vigilo itself
 

@@ -6,6 +6,17 @@ All notable changes to Vigilo are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Privacy page** in four languages, linked from every page: what is processed, legal
+  basis, hosting of the public demo and your rights.
+- **Public demo** at <https://vigilo-umber.vercel.app>, with deployment notes in the README.
+
+### Changed
+
+- Shared addresses from hosting platforms (`*.vercel.app`, `*.netlify.app`, `*.github.io`
+  and others) are no longer graded on email records: only the platform can publish them.
+
 ## [0.1.0] - 2026-12-08
 
 First public release: a passive website security check-up, and a verified active scan
