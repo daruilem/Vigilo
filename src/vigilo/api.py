@@ -134,6 +134,9 @@ SECURITY_HEADERS = {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Cross-Origin-Resource-Policy": "same-site",
     "Cache-Control": "no-store",
+    # Browsers only honour HSTS on HTTPS responses and ignore it over plain HTTP,
+    # so local use on http://localhost is not affected.
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
 }
 DOCS_CSP = (
     "default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; "

@@ -17,6 +17,7 @@ All notable changes to Vigilo are listed here. The format follows
 
 - Shared addresses from hosting platforms (`*.vercel.app`, `*.netlify.app`, `*.github.io`
   and others) are no longer graded on email records: only the platform can publish them.
+- The API now sends `Strict-Transport-Security`, so browsers always reach it over HTTPS.
 
 ## [0.1.0] - 2026-12-08
 
