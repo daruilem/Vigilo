@@ -11,6 +11,7 @@ All notable changes to Vigilo are listed here. The format follows
 - **Privacy page** in four languages, linked from every page: what is processed, legal
   basis, hosting of the public demo and your rights.
 - **Public demo** at <https://vigilo-umber.vercel.app>, with deployment notes in the README.
+- **Demo GIF** at the top of the README: a passive check-up from start to grade.
 
 ### Changed
 

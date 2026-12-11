@@ -21,6 +21,8 @@ and the agencies who build their sites.
 check-up, in four languages). The demo server sleeps when nobody uses it, so the first
 check can take up to a minute to start.
 
+[![Vigilo checking its own demo site: the address is typed, the checks run, the report shows grade A and the list of passed checks](docs/media/vigilo-demo.gif)](https://vigilo-umber.vercel.app)
+
 ## Why
 
 Tools like SSL Labs or Mozilla Observatory are excellent, but they speak to engineers.
