@@ -19,7 +19,8 @@ and the agencies who build their sites.
 
 **Try it online: [vigilo-umber.vercel.app](https://vigilo-umber.vercel.app)** (passive
 check-up, in four languages). The demo server sleeps when nobody uses it, so the first
-check can take up to a minute to start.
+check can take up to a minute to start. The [active scan](#active-scan-verified-owners-only)
+for verified owners is not part of the demo: it runs on your own machine (see the video).
 
 [![Vigilo checking its own demo site: the address is typed, the checks run, the report shows grade A and the list of passed checks](docs/media/vigilo-demo.gif)](https://vigilo-umber.vercel.app)
 
@@ -321,11 +322,11 @@ real scanning tools, [Nuclei](https://github.com/projectdiscovery/nuclei) and th
 not a penetration test (no human, no exploitation) and it has its own grade, so the
 passive grade stays comparable between sites.
 
-
+Here it is on the local lab (OWASP Juice Shop, vulnerable on purpose, reached through a
+temporary tunnel): check-up, proof of ownership with the file method, active scan and
+its report. The 10-minute wait is cut.
 
 https://github.com/user-attachments/assets/c0abd009-0c29-4456-96dd-6ee5fc109b49
-
-
 
 Sending test requests to someone else's site is an offence (section 202c StGB and its
 equivalents), so a checkbox is not enough here:

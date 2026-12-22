@@ -12,6 +12,8 @@ All notable changes to Vigilo are listed here. The format follows
   basis, hosting of the public demo and your rights.
 - **Public demo** at <https://vigilo-umber.vercel.app>, with deployment notes in the README.
 - **Demo GIF** at the top of the README: a passive check-up from start to grade.
+- **Active scan video** in the README: proof of ownership, active scan and report on the
+  local lab.
 
 ### Changed
 
