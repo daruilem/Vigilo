@@ -321,6 +321,12 @@ real scanning tools, [Nuclei](https://github.com/projectdiscovery/nuclei) and th
 not a penetration test (no human, no exploitation) and it has its own grade, so the
 passive grade stays comparable between sites.
 
+
+
+https://github.com/user-attachments/assets/c0abd009-0c29-4456-96dd-6ee5fc109b49
+
+
+
 Sending test requests to someone else's site is an offence (section 202c StGB and its
 equivalents), so a checkbox is not enough here:
 
